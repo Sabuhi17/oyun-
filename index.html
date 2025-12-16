@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>Quiz Futbol Oyunu</title>
+<style>
+body{margin:0;font-family:Arial;background:linear-gradient(#2ecc71,#27ae60);display:flex;justify-content:center;align-items:center;height:100vh}
+#game{background:#fff;width:90%;max-width:900px;border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+h1{text-align:center}
+#question{font-size:20px;margin:15px 0}
+.answers button{display:block;width:100%;margin:8px 0;padding:10px;border:none;border-radius:10px;font-size:16px;cursor:pointer}
+.answers button:hover{background:#ecf0f1}
+#field{position:relative;height:260px;background:linear-gradient(#1abc9c,#16a085);border-radius:15px;margin-top:20px;overflow:hidden}
+#player{position:absolute;left:40px;bottom:40px;width:120px;height:180px}
+#ball{position:absolute;left:140px;bottom:60px;width:30px;height:30px;border-radius:50%;background:white;border:3px solid black}
+.kick{animation:kick 0.6s ease-out}
+@keyframes kick{0%{transform:translateX(0)}100%{transform:translateX(500px)}}
+#score{font-size:18px;margin-top:10px;text-align:center}
+#gameover{display:none;text-align:center;font-size:48px;color:red;font-weight:bold;margin-top:40px}
+</style>
+</head>
+<body>
+<div id="game">
+<h1>⚽ Pensiya Quiz Oyunu</h1>
+<div id="question"></div>
+<div class="answers" id="answers"></div>
+<div id="field">
+<!-- Sadə futbolçu SVG -->
+<svg id="player" viewBox="0 0 200 300">
+<circle cx="100" cy="40" r="30" fill="#f1c27d"/>
+<rect x="70" y="70" width="60" height="80" rx="20" fill="#2980b9"/>
+<line x1="70" y1="90" x2="20" y2="140" stroke="#000" stroke-width="8"/>
+<line x1="130" y1="90" x2="180" y2="120" stroke="#000" stroke-width="8"/>
+<line x1="90" y1="150" x2="60" y2="230" stroke="#000" stroke-width="10"/>
+<line x1="110" y1="150" x2="140" y2="230" stroke="#000" stroke-width="10"/>
+</svg>
+<div id="ball"></div>
+</div>
+<div id="score">Doğru cavablar: 0</div>
+<div id="gameover">GAME OVER</div>
+</div>
+<script>
+const questions = [
+{q:"Pensiya sistemi sosial institut olaraq ilk dəfə kim tərəfindən hərbiçilər üçün tətbiq edilmişdir?",a:["Otto fon Bismark","Qay Yuli Sezar","Napoleon Bonapart","Böyük Katerina"],c:1},
+{q:"Qay Yuli Sezar tərəfindən tətbiq edilən pensiya nəyi nəzərdə tuturdu?",a:["Aylıq pul","Ömürlük düşərgə","Torpaq payı","Ailə təminatı"],c:2},
+{q:"Müasir pensiya sisteminin tarixi hansı dövrdən başlayır?",a:["XV-XVI","XVIII-XIX","XX","Orta əsrlər"],c:1},
+{q:"Tammiqyaslı pensiya sistemi hansı ölkədə formalaşdı?",a:["Fransa","Britaniya","Almaniya","İsveç"],c:2},
+{q:"Almaniyada ümumi pensiya təminatı nə vaxtdan tətbiq edildi?",a:["1883","1884","1889","1900"],c:2},
+/* Digər suallar qısaldılmış formada */
+{q:"Pensiya institutlarının əsas funksiyası nədir?",a:["Vergi","Yoxsulluqdan müdafiə","Qiymət","Ticarət"],c:1},
+{q:"Baza elementlərinə hansı daxil deyil?",a:["Sosial sığorta","Özəl təşəbbüs","Dövlət büdcə xərci","Korporativ"],c:2},
+{q:"PAYG modeli hansı problemdə qeyri-effektivdir?",a:["İcbari fond","PAYG","Könüllü","Üç sütun"],c:1},
+{q:"Avropa Sosial Xartiyası nə vaxt qəbul olunub?",a:["1948","1961","1996","2000"],c:1},
+{q:"Universal pensiya sistemi nə ilə səciyyələnir?",a:["Yalnız ehtiyaclılar","Dövlət dominantlığı","Özəl","Fərdi"],c:1}
+];
+let index=0,score=0;
+const qEl=document.getElementById('question');
+const aEl=document.getElementById('answers');
+const ball=document.getElementById('ball');
+const scoreEl=document.getElementById('score');
+const gameover=document.getElementById('gameover');
+function loadQ(){if(index>=questions.length){qEl.innerHTML="Təbriklər!";aEl.innerHTML="";return;}const q=questions[index];qEl.innerText=q.q;aEl.innerHTML="";q.a.forEach((t,i)=>{const b=document.createElement('button');b.innerText=t;b.onclick=()=>answer(i);aEl.appendChild(b);});}
+function answer(i){const q=questions[index];if(i===q.c){score++;scoreEl.innerText="Doğru cavablar: "+score;ball.classList.remove('kick');void ball.offsetWidth;ball.classList.add('kick');index++;setTimeout(loadQ,600);}else{aEl.innerHTML="";qEl.innerHTML="";gameover.style.display='block';}}
+loadQ();
+</script>
+</body>
+</html>
